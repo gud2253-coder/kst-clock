@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>대한민국 표준시</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #000; font-family: Arial, "Malgun Gothic", sans-serif; text-align: center; }
+  .page { width: 100%; overflow: hidden; padding-top: 14px; }
+  .heading { font-size: clamp(20px, 4.2vw, 26px); line-height: 1.2; font-weight: 800; white-space: nowrap; }
+  .date { margin-top: 13px; font-size: clamp(17px, 3.5vw, 22px); line-height: 1.2; font-weight: 800; white-space: nowrap; }
+  #clock-window { position: relative; overflow: hidden; margin: 0 auto; width: 100%; }
+  #clock-frame { position: absolute; left: 0; top: 0; border: 0; transform-origin: top left; }
+  .web-link { display: flex; width: 38px; height: 10px; margin: 68px auto 9px; border: 1px solid #bbb; overflow: hidden; font-size: 8px; line-height: 8px; color: #00e; }
+  .web-link svg { display: block; width: 8px; height: 8px; }
+  .web-link span { margin-left: 7px; position: relative; top: 1px; text-decoration: underline; }
+  .footer { margin: 4px 8px 8px; font-size: 5.2px; line-height: 1.2; color: #666; font-weight: 400; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="heading">대한민국 표준시</div>
+  <div class="date" id="date"></div>
+  <div id="clock-window"><iframe id="clock-frame" title="실시간 대한민국 표준시" src="https://free.timeanddate.com/clock/i5ot3x2d/n235/fs180/ftb" scrolling="no"></iframe></div>
+  <a class="web-link" href="#" aria-label="web"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M.5.5h5l2 2v5H.5z" fill="#cfe3fa" stroke="#777"/><path d="M1 7l2-3 3 3z" fill="#4a8c3f"/><path d="M4 7.5L7.5 4" stroke="#fff"/></svg><span>web</span></a>
+  <div class="footer">타임서버와 동기화된 정확한 현재 대한민국 표준시(KST)입니다.</div>
+</div>
+<script>
+(function(){
+  const frame = document.getElementById('clock-frame');
+  const win = document.getElementById('clock-window');
+  const sourceWidth = 1080;
+  const sourceHeight = 250;
+  const cropTop = 15;
+  const cropHeight = 205;
+  function fit(){
+    const scale = Math.min(window.innerWidth / sourceWidth, 1);
+    frame.style.width = sourceWidth + 'px';
+    frame.style.height = sourceHeight + 'px';
+    frame.style.transform = 'scale(' + scale + ')';
+    frame.style.top = (-cropTop * scale) + 'px';
+    win.style.width = (sourceWidth * scale) + 'px';
+    win.style.height = (cropHeight * scale) + 'px';
+  }
+  function showDate(){
+    // 한국 시간(UTC+9) 기준 날짜
+    const d = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    const days = ['일','월','화','수','목','금','토'];
+    document.getElementById('date').textContent = d.toISOString().slice(0, 10) + ' ' + days[d.getUTCDay()] + '요일';
+  }
+  showDate();
+  setInterval(showDate, 1000);
+  fit();
+  window.addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>
